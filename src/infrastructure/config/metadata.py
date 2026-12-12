@@ -5,15 +5,15 @@ from .field_definition import FieldDef
 
 class Metadata:
     # both vars needed for explicit checks
-    _OS_IS_WINDOWS: bool = system() == "Windows"
+    OS_IS_WINDOWS: bool = system() == "Windows"
     OS_IS_LINUX: bool = system() == "Linux"
     
     APP_NAME: str = "Bloodline"
     AUTHOR: str = "NME"
     VERSION: str = "1.0.0"
     
-    DIR_APP_NAME: str = APP_NAME if _OS_IS_WINDOWS else APP_NAME.lower()
-    DIR_AUTHOR: str = AUTHOR if _OS_IS_WINDOWS else AUTHOR.lower()
+    DIR_APP_NAME: str = APP_NAME if OS_IS_WINDOWS else APP_NAME.lower()
+    DIR_AUTHOR: str = AUTHOR if OS_IS_WINDOWS else AUTHOR.lower()
     
     _GITHUB_USER: str = "prjbl"
     _REPO_NAME: str = "bloodline"
