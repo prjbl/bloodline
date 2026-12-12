@@ -1,19 +1,29 @@
+from typing import Generator
+
 from time import sleep
 
 from .helpers import get_next_event
 
 def get_headless_test_output() -> None:
-    event = get_next_event()
+    pressed_buttons: set[str] = set()
+    event: Generator[dict] | None = get_next_event()
 
     if not event: return
 
     while True:
         try:
-            data = next(event)
+            event_data: dict = next(event)
+
+            button: str = event_data['name']
+            released: str = event_data['released']
+
+            if not released and not button in pressed_buttons:
+                pressed_buttons.add(button)
+
+            if released and button in pressed_buttons:
+                pressed_buttons.remove(button)
         except StopIteration:
             return
-
-        print(f'Button: {data['name']}; Released: {data['released']}')
         sleep(0.05)
 
 

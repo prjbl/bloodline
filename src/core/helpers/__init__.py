@@ -1,1 +1,1 @@
-from .gamepad_wrapper import _get_gamepad, get_next_event
+from .gamepad_wrapper import get_next_event
