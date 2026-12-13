@@ -2,11 +2,15 @@ from typing import Generator
 
 from time import sleep
 
-from .helpers import get_next_event
+from .helpers import new_gamepad_instance
+from infrastructure.interfaces import IGamepad
 
 def get_headless_test_output() -> None:
-    pressed_buttons: set[str] = set()
-    event: Generator[dict] | None = get_next_event()
+    gamepad: IGamepad | None = new_gamepad_instance()
+
+    if not gamepad: return
+
+    event: Generator[dict] | None = gamepad.get_next_event()
 
     if not event: return
 
@@ -15,15 +19,12 @@ def get_headless_test_output() -> None:
             event_data: dict = next(event)
 
             button: str = event_data['name']
-            released: str = event_data['released']
+            released: bool = event_data['released']
 
-            if not released and not button in pressed_buttons:
-                pressed_buttons.add(button)
-
-            if released and button in pressed_buttons:
-                pressed_buttons.remove(button)
+            pressed_buttons = gamepad.get_pressed_buttons(button, released)
         except StopIteration:
             return
+        print(pressed_buttons)
         sleep(0.05)
 
 

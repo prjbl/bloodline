@@ -1,0 +1,21 @@
+from enum import Enum
+
+class GamepadButtons(str, Enum):
+    BTN_NORTH = 'BTN_NORTH'
+    BTN_EAST = 'BTN_EAST'
+    BTN_SOUTH = 'BTN_SOUTH'
+    BTN_WEST = 'BTN_WEST'
+    BTN_START = 'BTN_START'
+    BTN_SELECT = 'BTN_SELECT'
+    BTN_THUMB_L = 'BTN_THUMB_L'
+    BTN_THUMB_R = 'BTN_THUMB_R'
+    BUMPER_L = 'BUMPER_L'
+    BUMPER_R = 'BUMPER_R'
+    TRIGGER_L = 'TRIGGER_L'
+    TRIGGER_R = 'TRIGGER_R'
+    DPAD_UP = 'DPAD_UP'
+    DPAD_DOWN = 'DPAD_DOWN'
+    DPAD_LEFT = 'DPAD_LEFT'
+    DPAD_RIGHT = 'DPAD_RIGHT'
+    DPAD_X = 'DPAD_X'
+    DPAD_Y = 'DPAD_Y'

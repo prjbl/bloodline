@@ -1,3 +1,4 @@
+from .gamepad_config import GamepadButtons
 from .hotkey_config import HotkeyNames, HotkeySchema
 from .metadata import Metadata, MetadataSchema
 from .paths import Directory, SystemFiles
