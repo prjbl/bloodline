@@ -1,2 +1,2 @@
 from .command_manager import CommandManager
-from .gamepad_manager import get_headless_test_output
+from .gamepad_listener import GamepadListener

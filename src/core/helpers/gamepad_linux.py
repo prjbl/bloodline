@@ -7,30 +7,30 @@ from infrastructure.config import GamepadButtons
 from infrastructure.interfaces import IGamepad
 
 _BUTTON_MAPPING: dict[int, str] = {
-    ecodes.BTN_NORTH: GamepadButtons.BTN_WEST.value,
-    ecodes.BTN_EAST: GamepadButtons.BTN_EAST.value,
-    ecodes.BTN_SOUTH: GamepadButtons.BTN_SOUTH.value,
-    ecodes.BTN_WEST: GamepadButtons.BTN_NORTH.value,
-    ecodes.BTN_START: GamepadButtons.BTN_START.value,
-    ecodes.BTN_SELECT: GamepadButtons.BTN_SELECT.value,
-    ecodes.BTN_THUMBL: GamepadButtons.BTN_THUMB_L.value,
-    ecodes.BTN_THUMBR: GamepadButtons.BTN_THUMB_R.value,
-    ecodes.BTN_TL: GamepadButtons.BUMPER_L.value,
-    ecodes.BTN_TR: GamepadButtons.BUMPER_R.value,
-    ecodes.ABS_Z: GamepadButtons.TRIGGER_L.value,
-    ecodes.ABS_RZ: GamepadButtons.TRIGGER_R.value,
+    ecodes.BTN_NORTH: GamepadButtons.BTN_WEST,
+    ecodes.BTN_EAST: GamepadButtons.BTN_EAST,
+    ecodes.BTN_SOUTH: GamepadButtons.BTN_SOUTH,
+    ecodes.BTN_WEST: GamepadButtons.BTN_NORTH,
+    ecodes.BTN_START: GamepadButtons.BTN_START,
+    ecodes.BTN_SELECT: GamepadButtons.BTN_SELECT,
+    ecodes.BTN_THUMBL: GamepadButtons.BTN_THUMB_L,
+    ecodes.BTN_THUMBR: GamepadButtons.BTN_THUMB_R,
+    ecodes.BTN_TL: GamepadButtons.BUMPER_L,
+    ecodes.BTN_TR: GamepadButtons.BUMPER_R,
+    ecodes.ABS_Z: GamepadButtons.TRIGGER_L,
+    ecodes.ABS_RZ: GamepadButtons.TRIGGER_R,
 }
 
 _DPAD_MAPPING: dict[tuple[int, int], str] = {
     # pressed
-    (ecodes.ABS_HAT0Y, -1): GamepadButtons.DPAD_UP.value,
-    (ecodes.ABS_HAT0Y, 1): GamepadButtons.DPAD_DOWN.value,
-    (ecodes.ABS_HAT0X, -1): GamepadButtons.DPAD_LEFT.value, 
-    (ecodes.ABS_HAT0X, 1): GamepadButtons.DPAD_RIGHT.value,
+    (ecodes.ABS_HAT0Y, -1): GamepadButtons.DPAD_UP,
+    (ecodes.ABS_HAT0Y, 1): GamepadButtons.DPAD_DOWN,
+    (ecodes.ABS_HAT0X, -1): GamepadButtons.DPAD_LEFT, 
+    (ecodes.ABS_HAT0X, 1): GamepadButtons.DPAD_RIGHT,
 
     # released
-    (ecodes.ABS_HAT0X, 0): GamepadButtons.DPAD_X.value,
-    (ecodes.ABS_HAT0Y, 0): GamepadButtons.DPAD_Y.value,
+    (ecodes.ABS_HAT0X, 0): GamepadButtons.DPAD_X,
+    (ecodes.ABS_HAT0Y, 0): GamepadButtons.DPAD_Y,
 }
 
 class GamepadLinux(IGamepad):
@@ -110,22 +110,22 @@ class GamepadLinux(IGamepad):
 
     def _is_dpad_release(self, button: str) -> bool:
         return button in (
-            GamepadButtons.DPAD_X.value,
-            GamepadButtons.DPAD_Y.value,
+            GamepadButtons.DPAD_X,
+            GamepadButtons.DPAD_Y,
         )
 
 
     def _resolve_dpad_buttons_to_release(self, button: str) -> str | None:
-        if button == GamepadButtons.DPAD_Y.value:
-            dpad_up: str = GamepadButtons.DPAD_UP.value
-            dpad_down: str = GamepadButtons.DPAD_DOWN.value
+        if button == GamepadButtons.DPAD_Y:
+            dpad_up: str = GamepadButtons.DPAD_UP
+            dpad_down: str = GamepadButtons.DPAD_DOWN
 
             if dpad_up in self._pressed_buttons: return dpad_up
             if dpad_down in self._pressed_buttons: return dpad_down
 
-        if button == GamepadButtons.DPAD_X.value:
-            dpad_left: str = GamepadButtons.DPAD_LEFT.value
-            dpad_right: str = GamepadButtons.DPAD_RIGHT.value
+        if button == GamepadButtons.DPAD_X:
+            dpad_left: str = GamepadButtons.DPAD_LEFT
+            dpad_right: str = GamepadButtons.DPAD_RIGHT
 
             if dpad_left in self._pressed_buttons: return dpad_left
             if dpad_right in self._pressed_buttons: return dpad_right

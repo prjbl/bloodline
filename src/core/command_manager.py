@@ -4,6 +4,7 @@ from typing import Any, List, Callable
 
 from .commands import BaseInterceptCommand, SystemCommands, TrackingCommands, SetupCommands, StatsCommands, KeybindCommands, SettingsCommands
 from .counter import Counter
+from .gamepad_listener import GamepadListener
 from .hotkey_manager import HotkeyManager
 from .key_listener import KeyListener
 from .save_file import SaveFile
@@ -108,10 +109,12 @@ class CommandManager:
         self._counter: Counter = Counter(self._overlay)
         self._timer: Timer = Timer(self._overlay)
         self._save_file: SaveFile = SaveFile()
+        self._gamepad_listener: GamepadListener = GamepadListener(self._counter, self._timer)
         self._key_listener: KeyListener = KeyListener(
             hk_manager=self._hk_manager,
             counter=self._counter,
             timer=self._timer,
+            gamepad_listener=self._gamepad_listener,
             overlay=self._overlay,
             shared_cmd_context=self._shared_cmd_context,
             enable_thread_commands=lambda: self._enable_dynamic_commands({ **self._dynamic_tracking_commands, **self._dynamic_keybind_commands }),
@@ -130,6 +133,7 @@ class CommandManager:
             "counter": self._counter,
             "timer": self._timer,
             "key_listener": self._key_listener,
+            "gamepad_listener": self._gamepad_listener,
             "save_file": self._save_file
         }
         

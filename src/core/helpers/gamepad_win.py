@@ -28,25 +28,25 @@ from infrastructure.config import GamepadButtons
 from infrastructure.interfaces import IGamepad
 
 _BUTTON_MAPPING: dict[int, str] = {
-    BUTTON_Y: GamepadButtons.BTN_NORTH.value,
-    BUTTON_B: GamepadButtons.BTN_EAST.value,
-    BUTTON_A: GamepadButtons.BTN_SOUTH.value,
-    BUTTON_X: GamepadButtons.BTN_WEST.value,
-    BUTTON_START: GamepadButtons.BTN_START.value,
-    BUTTON_BACK: GamepadButtons.BTN_SELECT.value,
-    BUTTON_LEFT_THUMB: GamepadButtons.BTN_THUMB_L.value,
-    BUTTON_RIGHT_THUMB: GamepadButtons.BTN_THUMB_R.value,
-    BUTTON_LEFT_SHOULDER: GamepadButtons.BUMPER_L.value,
-    BUTTON_RIGHT_SHOULDER: GamepadButtons.BUMPER_R.value,
-    BUTTON_DPAD_UP: GamepadButtons.DPAD_UP.value,
-    BUTTON_DPAD_DOWN: GamepadButtons.DPAD_DOWN.value,
-    BUTTON_DPAD_LEFT: GamepadButtons.DPAD_LEFT.value,
-    BUTTON_DPAD_RIGHT: GamepadButtons.DPAD_RIGHT.value,
+    BUTTON_Y: GamepadButtons.BTN_NORTH,
+    BUTTON_B: GamepadButtons.BTN_EAST,
+    BUTTON_A: GamepadButtons.BTN_SOUTH,
+    BUTTON_X: GamepadButtons.BTN_WEST,
+    BUTTON_START: GamepadButtons.BTN_START,
+    BUTTON_BACK: GamepadButtons.BTN_SELECT,
+    BUTTON_LEFT_THUMB: GamepadButtons.BTN_THUMB_L,
+    BUTTON_RIGHT_THUMB: GamepadButtons.BTN_THUMB_R,
+    BUTTON_LEFT_SHOULDER: GamepadButtons.BUMPER_L,
+    BUTTON_RIGHT_SHOULDER: GamepadButtons.BUMPER_R,
+    BUTTON_DPAD_UP: GamepadButtons.DPAD_UP,
+    BUTTON_DPAD_DOWN: GamepadButtons.DPAD_DOWN,
+    BUTTON_DPAD_LEFT: GamepadButtons.DPAD_LEFT,
+    BUTTON_DPAD_RIGHT: GamepadButtons.DPAD_RIGHT,
 }
 
 _TRIGGER_MAPPING: dict[int, str] = {
-    LEFT: GamepadButtons.TRIGGER_L.value,
-    RIGHT: GamepadButtons.TRIGGER_R.value,
+    LEFT: GamepadButtons.TRIGGER_L,
+    RIGHT: GamepadButtons.TRIGGER_R,
 }
 
 class GamepadWindows(IGamepad):

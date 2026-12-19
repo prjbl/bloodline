@@ -24,6 +24,7 @@ class TrackingCommands(BaseInterceptCommand):
         self._counter.set_count_already_required(None)
         self._timer.set_time_already_required(None)
         self._key_listener.start_key_listener()
+        self._gamepad_listener.start()
     
     
     # was renamed because "continue" is a keyword

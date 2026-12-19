@@ -5,6 +5,7 @@ from typing import Callable, Set
 from pynput.keyboard import Listener, Key, KeyCode
 
 from .counter import Counter
+from .gamepad_listener import GamepadListener
 from .hotkey_manager import HotkeyManager
 from .timer import Timer
 from infrastructure import MessageHub, SettingsManager
@@ -18,6 +19,7 @@ class KeyListener:
         hk_manager: HotkeyManager,
         counter: Counter,
         timer: Timer,
+        gamepad_listener: GamepadListener,
         overlay: IOverlay,
         shared_cmd_context: dict,
         enable_thread_commands: Callable[[], None],
@@ -26,6 +28,7 @@ class KeyListener:
         self._hk_manager: HotkeyManager = hk_manager
         self._counter: Counter = counter
         self._timer: Timer = timer
+        self._gamepad_listener: GamepadListener = gamepad_listener
         self._overlay: IOverlay = overlay
         self._shared_cmd_context: dict = shared_cmd_context
         self._enable_thread_commands: Callable[[], None] = enable_thread_commands
@@ -54,7 +57,8 @@ class KeyListener:
         self._disable_thread_commands()
         self._shared_cmd_context["tracking_active"] = True
         self._on_start_listener(on_press_method=self._on_press)
-        
+
+        self._gamepad_listener.stop()
         self._overlay.destroy_instance()
         self._timer.check_timer_stopped()
         self._shared_cmd_context["tracking_active"] = False

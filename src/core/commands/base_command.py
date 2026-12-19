@@ -3,6 +3,7 @@ from re import compile, fullmatch, Match, IGNORECASE
 from typing import List
 
 from ..counter import Counter
+from ..gamepad_listener import GamepadListener
 from ..hotkey_manager import HotkeyManager
 from ..key_listener import KeyListener
 from ..save_file import SaveFile
@@ -23,6 +24,7 @@ class BaseCommand:
         self._counter: Counter = instances["counter"]
         self._timer: Timer = instances["timer"]
         self._key_listener: KeyListener = instances["key_listener"]
+        self._gamepad_listener: GamepadListener = instances['gamepad_listener']
         self._save_file: SaveFile = instances["save_file"]
         
         self._msg_provider: MessageHub = MessageHub()
