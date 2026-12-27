@@ -37,6 +37,7 @@ class GamepadLinux(IGamepad):
 
     def __init__(self):
         self._pressed_buttons: set[str] = set()
+        self._reconnect_delay: float = 3.0
 
 
     @override
@@ -45,7 +46,7 @@ class GamepadLinux(IGamepad):
         gamepad: InputDevice | None = self._get_gamepad()
 
         if not gamepad: return
-        return self._get_next_linux_event(gamepad)
+        return self._get_continuous_events(gamepad)
 
 
     @override
@@ -75,35 +76,49 @@ class GamepadLinux(IGamepad):
             if ecodes.BTN_GAMEPAD in cap.get(ecodes.EV_KEY, []):
                 return device
         return None
+    
+
+    def _get_continuous_events(self, gamepad: InputDevice) -> Generator[dict]:
+        gamepad_connected: bool = True
+
+        while True:
+            if not gamepad_connected:
+                sleep(self._reconnect_delay)
+                gamepad = self._get_gamepad()
+                gamepad_connected = gamepad is not None
+                if not gamepad_connected: continue
+
+            try:
+                yield self._get_next_linux_event(gamepad)
+            except OSError:
+                gamepad.close()
+                gamepad_connected = False
 
 
-    def _get_next_linux_event(self, gamepad: InputDevice) -> Generator[dict, None]:
-        try:
-            for event in gamepad.read_loop():
-                is_key_event: bool = event.type == ecodes.EV_KEY
-                is_abs_event: bool = event.type == ecodes.EV_ABS
+    def _get_next_linux_event(self, gamepad: InputDevice) -> dict:
+        for event in gamepad.read_loop():
+            is_key_event: bool = event.type == ecodes.EV_KEY
+            is_abs_event: bool = event.type == ecodes.EV_ABS
 
-                if not is_key_event and not is_abs_event: continue
+            if not is_key_event and not is_abs_event: continue
 
-                code: int = event.code
-                value: int | float = self._resolve_linux_event_value(code, event.value)
+            code: int = event.code
+            value: int | float = self._resolve_linux_event_value(code, event.value)
 
-                if not value.is_integer(): continue
+            if not value.is_integer(): continue
 
-                is_button_event: bool = code in _BUTTON_MAPPING.keys()
-                is_dpad_event: bool = any(key == code for (key, _) in _DPAD_MAPPING.keys())
+            is_button_event: bool = code in _BUTTON_MAPPING.keys()
+            is_dpad_event: bool = any(key == code for (key, _) in _DPAD_MAPPING.keys())
 
-                if not is_button_event and not is_dpad_event: continue
+            if not is_button_event and not is_dpad_event: continue
 
-                yield {
-                    'name': (
-                        _BUTTON_MAPPING[code] if is_button_event
-                        else _DPAD_MAPPING[(code, value)]
-                    ),
-                    'released': value == 0
-                }
-        except OSError:
-            gamepad.close()
+            return {
+                'name': (
+                    _BUTTON_MAPPING[code] if is_button_event
+                    else _DPAD_MAPPING[(code, value)]
+                ),
+                'released': value == 0
+            }
 
 
     # helper methods below
